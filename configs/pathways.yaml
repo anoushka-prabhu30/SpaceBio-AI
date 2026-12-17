@@ -1,0 +1,5 @@
+release: 98
+parent: R-MMU-1430728
+source: configs/metabolism98.csv
+minimum_unique_genes: 5
+license: CC0-1.0

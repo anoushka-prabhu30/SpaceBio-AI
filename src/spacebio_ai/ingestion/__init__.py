@@ -1,0 +1,1 @@
+"""Public study metadata only."""

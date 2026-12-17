@@ -1,0 +1,50 @@
+name: Source checks
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      NUMBA_CPU_NAME: generic
+      UV_PYTHON: "3.11"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          version: "0.13.15"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "24"
+      - name: Locked Python and unit checks
+        run: |
+          uv sync --locked
+          uv pip check
+          uv run --no-sync ruff check .
+          uv run --no-sync ruff format --check .
+          uv run --no-sync pytest -q tests/unit
+          mkdir -p .cache
+          uv run --no-sync python -c 'import json; from api.site import api; print(json.dumps(api.openapi()))' > .cache/openapi.json
+      - name: Contract, frontend and dependency checks
+        working-directory: frontend
+        run: |
+          npm ci --ignore-scripts
+          npm run types
+          git diff --exit-code src/api/schema.ts
+          npm run lint
+          npm test
+          npm run build
+          npm audit --audit-level=high
+      - name: Synthetic API and browser checks
+        run: |
+          uv run --no-sync playwright install --with-deps chromium --only-shell
+          uv run --no-sync python scripts/ci_smoke.py

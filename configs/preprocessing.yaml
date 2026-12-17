@@ -1,0 +1,7 @@
+mad: 3.5
+seed: 42
+neighbors: 15
+pcs: 20
+hvg: 1500
+scale: 10000
+clusters: 8

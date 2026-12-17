@@ -1,0 +1,6 @@
+seed: 42
+features: [genes, coding, top25, top50, top100, top250, panels, reactome, pca5]
+controls: [random25, qc, metadata]
+permutations: 49
+anchor: top25
+classifier: l2

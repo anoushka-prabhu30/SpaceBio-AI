@@ -1,0 +1,5 @@
+version: 1
+panels:
+  glycolysis: [Gpi1, Pfkl, Aldoa, Tpi1, Gapdh, Pgk1, Eno1, Pklr]
+  respiration: [Ndufa1, Ndufb3, Sdha, Sdhb, Uqcrc1, Uqcrc2, Cox4i1, Cox5a]
+  complement: [C3, C4b, C5, C6, C7, C8a, C9, Cfb]

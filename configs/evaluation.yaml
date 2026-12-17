@@ -1,0 +1,4 @@
+stress: RR-9
+missions: [RR-1, RR-3, RR-6]
+seed: 42
+folds: 3

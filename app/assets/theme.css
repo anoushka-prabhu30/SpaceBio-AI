@@ -1,0 +1,32 @@
+[data-testid=stAppViewContainer]{background:#091321}
+[data-testid=stSidebar]{background:#091728;border-right:1px solid #20324a;min-width:259px!important;width:259px!important}
+[data-testid=stSidebarUserContent]{padding:1.8rem 1rem 1rem}
+[data-testid=stHeader]{background:transparent;height:2.2rem}
+[data-testid=stMainBlockContainer]{padding:2.4rem 4.3% 4rem;max-width:1510px}
+[data-testid=stSidebar] [data-testid=stPageLink-NavLink]{padding:.53rem .8rem;border-radius:8px}
+[data-testid=stSidebar] [data-testid=stPageLink-NavLink] p{font-size:14px;font-weight:500}
+[data-testid=stSidebar] [aria-current=page], [data-testid=stSidebar] [data-testid=stPageLink-NavLink][aria-current=true]{background:#133a45;color:#76ebdd}
+[data-testid=stSidebar] [data-testid=stVerticalBlock]{gap:5px}
+[data-testid=stMetric]{border:1px solid #243750;border-radius:13px;background:#102036;padding:16px 18px}
+[data-testid=stMetricValue]{font-weight:600;letter-spacing:-1px;color:#f1f8ff;font-size:1.7rem}
+[data-testid=stMetricLabel] p{font-size:13px;color:#a4b9d4}
+[data-testid=stCaptionContainer] p{color:#afc2d9;font-size:14px}
+h1{font-size:2.15rem!important;letter-spacing:-.04em;padding:.2rem 0!important}
+h2,h3{letter-spacing:-.025em}
+h3{font-size:1.15rem!important}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;letter-spacing:-.6px;font-weight:720;margin:0 6px 14px}
+.brand b{color:#70ebdc}
+.kicker,.group,.signal{font:600 11px/1.6 monospace;letter-spacing:1.7px;color:#60dece;text-transform:uppercase}
+.group{color:#859fbf;margin:1rem .8rem .2rem;font-size:10px}
+.signal{color:#acc4df;letter-spacing:1px;border-top:1px solid #243750;margin:1.5rem .6rem .4rem;padding-top:1rem}
+.signal b{color:#66deba}
+.hero{border:1px solid #294264;border-radius:18px;position:relative;overflow:hidden;padding:30px 32px;background:linear-gradient(115deg,#10243e,#0b182f)}
+.hero svg{position:absolute;width:40%;right:-1%;height:100%;top:0}
+.hero h1{font-size:clamp(26px,3vw,43px)!important;line-height:1.12;max-width:67%;margin:10px 0}
+.hero p{color:#b6cce3;font-size:15px;max-width:63%;margin:12px 0 0;line-height:1.6}
+.note{border-left:3px solid #f7bc69;padding:10px 15px;color:#f5d7aa;background:#282328;border-radius:4px;font-size:14px;line-height:1.6}
+@media(max-width:760px){.hero svg{display:none}.hero h1,.hero p{max-width:100%}.hero{padding:20px}[data-testid=stMainBlockContainer]{padding:3.5rem 1rem 3rem}}
+.hero{margin-bottom:16px}
+.group{padding-bottom:9px}
+[data-testid=stSidebarUserContent]{padding-top:.25rem}
+[data-testid=stSidebar] [data-testid=stPageLink-NavLink]{padding:.4rem .75rem}
